@@ -59,7 +59,7 @@ async function eliminarMoto(
                     data: {
                         matricula_motos: {
                             set: taller.matricula_motos.filter(
-                                (mat) => mat !== matricula
+                                (mat: string) => mat !== matricula
                             ),
                         },
                     },
@@ -88,7 +88,7 @@ async function eliminarMoto(
                     data: {
                         matriculas_motos: {
                             set: pieza.matriculas_motos.filter(
-                                (mat) => mat !== matricula
+                                (mat: string) => mat !== matricula
                             ),
                         },
                     },
