@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model talleres {
+  id                 Int      @id
+  nombre             String?  @db.VarChar(30)
+  dueno_taller       String?  @db.VarChar(30)
+  matricula_motos    String[] @db.VarChar(20)
+  cantidad_empleados Int?
+  telefono           Int?
+  gmail              String?  @db.VarChar(30)
+  direccion          String?  @db.VarChar(200)
+  enlace_foto        String?  @db.VarChar(300)
+  motos              motos[]
+}
+
+model motos {
+  matricula   String    @id @db.VarChar(20)
+  id_taller   Int?
+  nombre      String?   @db.VarChar(50)
+  marca       String?   @db.VarChar(30)
+  piezas      String[]  @db.VarChar(50)
+  descripcion String?   @db.VarChar(500)
+  url         String?   @db.VarChar(300)
+  talleres    talleres? @relation(fields: [id_taller], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model piezas {
+  id_pieza         Int      @id
+  nombre           String?  @db.VarChar(50)
+  marca            String?  @db.VarChar(50)
+  modelo           String?  @db.VarChar(50)
+  categoria        String?  @db.VarChar(50)
+  descripcion      String?  @db.VarChar(500)
+  precio           Decimal? @db.Decimal(10, 2)
+  stock            Int?
+  matriculas_motos String[] @db.VarChar(20)
+}
