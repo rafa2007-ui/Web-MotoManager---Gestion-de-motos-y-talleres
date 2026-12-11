@@ -16,7 +16,7 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-![Diagrama de relaciones](./public/relaciones.jpeg)
+![Diagrama de relaciones](./public/Relaciones.jpeg)
 ![Como funciona](./public/ComoFunciona.png)
 
 ## Deploy on Vercel
